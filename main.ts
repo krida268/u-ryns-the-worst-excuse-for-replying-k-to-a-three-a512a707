@@ -1,2 +1,2 @@
-const { mkdirSync, writeFileSync } = await import("node:fs"); const { join } = await import("node:path"); const excuse = "Your three paragraphs deserved a real reply, so I panicked and sent k, then spent the evening drafting an apology in my notes app — which I also never sent.";
-const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; mkdirSync(folder, { recursive: true }); writeFileSync(join(folder, "entry.txt"), excuse, "utf8");
+const { mkdirSync: makeDir, writeFileSync: putFile } = await import("node:fs");
+const plea = "My keyboard caps me at 40 letters a day, and I'd already spent 39 arguing with my mom about soup — your three paragraphs lost to soup."; const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; makeDir(outDir, { recursive: true }); putFile(outDir + "/entry.txt", plea + "\n", "utf8");
